@@ -64,6 +64,28 @@ struct FNpcVoices
 	USoundWave* Surprise{nullptr};
 };
 
+/** Long recordings to train the NPC's voice on, ~10 minutes an emotion, one actor. Soft: not loaded with the NPC. */
+USTRUCT()
+struct FNpcVoiceTrainingTracks
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, Category = "NPC's template")
+	TSoftObjectPtr<USoundWave> Neutral;
+
+	UPROPERTY(EditAnywhere, Category = "NPC's template")
+	TSoftObjectPtr<USoundWave> Happy;
+
+	UPROPERTY(EditAnywhere, Category = "NPC's template")
+	TSoftObjectPtr<USoundWave> Sad;
+
+	UPROPERTY(EditAnywhere, Category = "NPC's template")
+	TSoftObjectPtr<USoundWave> Angry;
+
+	UPROPERTY(EditAnywhere, Category = "NPC's template")
+	TSoftObjectPtr<USoundWave> Surprise;
+};
+
 UCLASS(BlueprintType)
 class ULLAMA_DEMO_API UNPCDataAsset : public UDataAsset
 {
@@ -84,6 +106,12 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "NPC's template")
 	FNpcVoices NpcVoices;
+
+#if WITH_EDITORONLY_DATA
+	/** Read by the voice LoRA pipeline (train_voice_lora), never by the game. */
+	UPROPERTY(EditAnywhere, Category = "NPC's template")
+	FNpcVoiceTrainingTracks VoiceTrainingTracks;
+#endif
 
 	UFUNCTION(BlueprintCallable, Category = "NPC's template")
 	FString ToJson() const;

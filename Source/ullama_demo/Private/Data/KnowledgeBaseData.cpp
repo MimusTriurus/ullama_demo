@@ -60,7 +60,7 @@ bool UNpcKnowledgeBase::Init(FName NpcName)
                     FString ParamValue;
                     if (Pair.Value->TryGetString(ParamValue))
                     {
-                        Record.Action.Parameters.Add(Pair.Key, ParamValue);
+                        Record.Action.Parameters.Add(FString(*Pair.Key), ParamValue);
                     }
                 }
             }
